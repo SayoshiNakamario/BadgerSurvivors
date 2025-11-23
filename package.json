@@ -1,0 +1,33 @@
+{
+  "name": "badger-survivors",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "A Phaser3 engine clone of Vampire Survivors",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [
+    "phaser",
+    "game",
+    "vampire-survivors"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@reown/appkit": "^1.8.14",
+    "@walletconnect/sign-client": "^2.23.0",
+    "cashscript": "^0.12.0",
+    "phaser": "^3.80.1",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "task-master-ai": "^0.31.2"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.1.0",
+    "vite": "^5.0.0",
+    "vite-plugin-node-polyfills": "^0.24.0"
+  }
+}
