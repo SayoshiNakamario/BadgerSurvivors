@@ -63,21 +63,24 @@ export default class LoadingScene extends Phaser.Scene {
     this.load.audio('collect_coin', 'assets/audio/sfx/collectExperienceCoin.wav');
     this.load.audio('button_press', 'assets/audio/sfx/buttonPress.wav');
     
+    // Load player dialog audio files
+    this.load.audio('badger_nowWhat', 'assets/audio/dialog/badger_nowWhat.mp3');
+    
     // Load boss dialog audio files (placeholder - files will be placed in public/assets/audio/dialog)
     // Phase 1 (100-66% health) dialog sounds
-    this.load.audio('boss_dialog_phase1_1', 'assets/audio/dialog/boss_phase1_1.wav');
-    this.load.audio('boss_dialog_phase1_2', 'assets/audio/dialog/boss_phase1_2.wav');
-    this.load.audio('boss_dialog_phase1_3', 'assets/audio/dialog/boss_phase1_3.wav');
+    this.load.audio('boss_dialog_phase1_1', 'assets/audio/dialog/boss_phase1_1.mp3');
+    this.load.audio('boss_dialog_phase1_2', 'assets/audio/dialog/boss_phase1_2.mp3');
+    this.load.audio('boss_dialog_phase1_3', 'assets/audio/dialog/boss_phase1_3.mp3');
     
     // Phase 2 (66-33% health) dialog sounds
-    this.load.audio('boss_dialog_phase2_1', 'assets/audio/dialog/boss_phase2_1.wav');
-    this.load.audio('boss_dialog_phase2_2', 'assets/audio/dialog/boss_phase2_2.wav');
-    this.load.audio('boss_dialog_phase2_3', 'assets/audio/dialog/boss_phase2_3.wav');
+    this.load.audio('boss_dialog_phase2_1', 'assets/audio/dialog/boss_phase2_1.mp3');
+    this.load.audio('boss_dialog_phase2_2', 'assets/audio/dialog/boss_phase2_2.mp3');
+    this.load.audio('boss_dialog_phase2_3', 'assets/audio/dialog/boss_phase2_3.mp3');
     
     // Phase 3 (33-0% health) dialog sounds
-    this.load.audio('boss_dialog_phase3_1', 'assets/audio/dialog/boss_phase3_1.wav');
-    this.load.audio('boss_dialog_phase3_2', 'assets/audio/dialog/boss_phase3_2.wav');
-    this.load.audio('boss_dialog_phase3_3', 'assets/audio/dialog/boss_phase3_3.wav');
+    this.load.audio('boss_dialog_phase3_1', 'assets/audio/dialog/boss_phase3_1.mp3');
+    this.load.audio('boss_dialog_phase3_2', 'assets/audio/dialog/boss_phase3_2.mp3');
+    this.load.audio('boss_dialog_phase3_3', 'assets/audio/dialog/boss_phase3_3.mp3');
     
     // Load player spritesheets
     // player1_spritesheet.png: 100x100 pixel frames, frames 0-4 is walk
@@ -88,8 +91,7 @@ export default class LoadingScene extends Phaser.Scene {
     
     // Load monster spritesheets
     // monster_boss_spritesheet.png: 64x64 pixel frames
-    // Loading from copy file (the correct sprite) - file has space in name
-    this.load.spritesheet('monster_boss_spritesheet', 'assets/sprites/monsters/monster_boss_spritesheet copy.png', {
+    this.load.spritesheet('monster_boss_spritesheet', 'assets/sprites/monsters/monster_boss_spritesheet.png', {
       frameWidth: 64,
       frameHeight: 64
     });

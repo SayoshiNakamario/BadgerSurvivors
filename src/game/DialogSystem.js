@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { audioManager } from '../utils/AudioManager';
 
 /**
  * DialogSystem - StarFox64 style dialog display
@@ -18,10 +19,28 @@ export default class DialogSystem {
    * @param {string} position - Position on screen ('bottom-left', 'top-right', etc.)
    * @param {number} duration - Duration in milliseconds (0 = until manually closed)
    * @param {string} speakerImageKey - Optional sprite key for speaker image
+   * @param {string} audioKey - Optional audio key to play when dialog is shown
    */
-  showDialog(speaker, text, position = 'bottom-left', duration = 0, speakerImageKey = null) {
+  showDialog(speaker, text, position = 'bottom-left', duration = 0, speakerImageKey = null, audioKey = null) {
     // Close any existing dialog
     this.closeDialog();
+
+    // Play dialog audio if provided
+    if (audioKey && this.scene.cache.audio && this.scene.cache.audio.exists(audioKey)) {
+      try {
+        const dialogVol = audioManager.getDialogVolume();
+        const dialogSound = this.scene.sound.add(audioKey, {
+          volume: dialogVol,
+          loop: false
+        });
+        dialogSound.play();
+        console.log(`Playing dialog audio: ${audioKey} at ${Math.round(dialogVol * 100)}% volume`);
+      } catch (err) {
+        console.warn(`Could not play dialog audio "${audioKey}":`, err);
+      }
+    } else if (audioKey) {
+      console.warn(`Dialog audio "${audioKey}" not found in cache`);
+    }
 
     const { width, height } = this.scene.cameras.main;
     this.activeDialog = { speaker, text, position, duration };

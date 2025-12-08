@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { audioManager } from '../utils/AudioManager';
 
 /**
  * BossCombatSystem - Manages boss combat mechanics
@@ -533,16 +534,15 @@ export default class BossCombatSystem {
       return;
     }
     
-    // Play audio with SFX volume
+    // Play audio with dialog volume
     try {
-      const { audioManager } = require('../utils/AudioManager');
-      const sfxVolume = audioManager.getSFXVolume();
+      const dialogVol = audioManager.getDialogVolume();
       const dialogSound = this.scene.sound.add(randomKey, { 
-        volume: sfxVolume,
+        volume: dialogVol,
         loop: false 
       });
       dialogSound.play();
-      console.log(`Playing boss dialog audio: ${randomKey} (Phase ${this.currentPhase})`);
+      console.log(`Playing boss dialog audio: ${randomKey} (Phase ${this.currentPhase}) at ${Math.round(dialogVol * 100)}% volume`);
     } catch (err) {
       console.warn('Could not play boss dialog audio:', err);
     }

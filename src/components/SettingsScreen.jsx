@@ -4,6 +4,7 @@ import { audioManager } from '../utils/AudioManager';
 const SettingsScreen = ({ onBack }) => {
   const [musicVolume, setMusicVolume] = useState(audioManager.getMusicVolume());
   const [sfxVolume, setSfxVolume] = useState(audioManager.getSFXVolume());
+  const [dialogVolume, setDialogVolume] = useState(audioManager.getDialogVolume());
 
   useEffect(() => {
     // Update local state when volume changes externally
@@ -13,13 +14,18 @@ const SettingsScreen = ({ onBack }) => {
     const handleSFXVolumeChange = (e) => {
       setSfxVolume(e.detail.volume);
     };
+    const handleDialogVolumeChange = (e) => {
+      setDialogVolume(e.detail.volume);
+    };
 
     window.addEventListener('musicVolumeChanged', handleMusicVolumeChange);
     window.addEventListener('sfxVolumeChanged', handleSFXVolumeChange);
+    window.addEventListener('dialogVolumeChanged', handleDialogVolumeChange);
 
     return () => {
       window.removeEventListener('musicVolumeChanged', handleMusicVolumeChange);
       window.removeEventListener('sfxVolumeChanged', handleSFXVolumeChange);
+      window.removeEventListener('dialogVolumeChanged', handleDialogVolumeChange);
     };
   }, []);
 
@@ -33,6 +39,12 @@ const SettingsScreen = ({ onBack }) => {
     const volume = parseFloat(e.target.value);
     setSfxVolume(volume);
     audioManager.setSFXVolume(volume);
+  };
+
+  const handleDialogVolumeChange = (e) => {
+    const volume = parseFloat(e.target.value);
+    setDialogVolume(volume);
+    audioManager.setDialogVolume(volume);
   };
 
   const containerStyle = {
@@ -144,6 +156,20 @@ const SettingsScreen = ({ onBack }) => {
             style={sliderStyle}
           />
           <div style={valueStyle}>{Math.round(sfxVolume * 100)}%</div>
+        </div>
+
+        <div style={sliderContainerStyle}>
+          <label style={labelStyle}>Dialog Volume</label>
+          <input
+            type="range"
+            min="0"
+            max="1"
+            step="0.01"
+            value={dialogVolume}
+            onChange={handleDialogVolumeChange}
+            style={sliderStyle}
+          />
+          <div style={valueStyle}>{Math.round(dialogVolume * 100)}%</div>
         </div>
 
         <button

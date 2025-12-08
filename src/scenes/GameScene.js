@@ -2396,7 +2396,7 @@ export default class GameScene extends Phaser.Scene {
     // 4. Player dialog ("Now what?") - show after a short delay
     this.time.delayedCall(1000, () => {
       if (this.dialogSystem) {
-        this.dialogSystem.showDialog('player', 'Now what?', 'bottom-left', 3000);
+        this.dialogSystem.showDialog('player', 'Now what?', 'bottom-left', 3000, null, 'badger_nowWhat');
       }
     });
     

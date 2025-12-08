@@ -7,6 +7,7 @@ export class AudioManager {
     // Load volume settings from localStorage or use defaults
     this.musicVolume = parseFloat(localStorage.getItem('musicVolume') || '0.7');
     this.sfxVolume = parseFloat(localStorage.getItem('sfxVolume') || '1.0');
+    this.dialogVolume = parseFloat(localStorage.getItem('dialogVolume') || '1.0');
   }
 
   /**
@@ -46,6 +47,26 @@ export class AudioManager {
     // Emit event for scenes to update their SFX volume
     window.dispatchEvent(new CustomEvent('sfxVolumeChanged', { 
       detail: { volume: this.sfxVolume } 
+    }));
+  }
+
+  /**
+   * Get dialog volume (0.0 - 1.0)
+   */
+  getDialogVolume() {
+    return this.dialogVolume;
+  }
+
+  /**
+   * Set dialog volume (0.0 - 1.0)
+   */
+  setDialogVolume(volume) {
+    this.dialogVolume = Math.max(0, Math.min(1, volume));
+    localStorage.setItem('dialogVolume', this.dialogVolume.toString());
+    
+    // Emit event for scenes to update their dialog volume
+    window.dispatchEvent(new CustomEvent('dialogVolumeChanged', { 
+      detail: { volume: this.dialogVolume } 
     }));
   }
 }
