@@ -439,13 +439,28 @@ export default class BossCombatSystem {
    * Remove a projectile
    */
   removeProjectile(projectileData) {
-    if (projectileData && projectileData.circle) {
+    if (!projectileData) return;
+    
+    if (projectileData.circle && projectileData.circle.active) {
       projectileData.circle.destroy();
     }
     const index = this.activeProjectiles.indexOf(projectileData);
     if (index > -1) {
       this.activeProjectiles.splice(index, 1);
     }
+  }
+  
+  /**
+   * Clean up all projectiles (called when boss dies or game restarts)
+   */
+  cleanupAllProjectiles() {
+    for (let i = this.activeProjectiles.length - 1; i >= 0; i--) {
+      const projectileData = this.activeProjectiles[i];
+      if (projectileData && projectileData.circle && projectileData.circle.active) {
+        projectileData.circle.destroy();
+      }
+    }
+    this.activeProjectiles = [];
   }
   
   /**
@@ -457,6 +472,13 @@ export default class BossCombatSystem {
     // Check each projectile for collision with player
     for (let i = this.activeProjectiles.length - 1; i >= 0; i--) {
       const projectileData = this.activeProjectiles[i];
+      
+      // Skip if projectileData is undefined or invalid
+      if (!projectileData) {
+        this.activeProjectiles.splice(i, 1);
+        continue;
+      }
+      
       const projectile = projectileData.circle;
       
       if (!projectile || !projectile.active) {

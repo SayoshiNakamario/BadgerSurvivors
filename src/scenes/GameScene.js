@@ -71,101 +71,95 @@ export default class GameScene extends Phaser.Scene {
     //   frameHeight: 64 
     // });
     
-    // Create placeholder image for badger (will be used if spritesheet not found)
-    this.load.image('badger', 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==');
+    // Helper function to generate texture only if it doesn't exist
+    const generateTextureIfNeeded = (key, width, height, generator) => {
+      if (!this.textures.exists(key)) {
+        const graphics = this.add.graphics();
+        generator(graphics);
+        graphics.generateTexture(key, width, height);
+        graphics.destroy();
+      }
+    };
     
     // Create a simple colored rectangle as placeholder for badger
-    const badgerGraphics = this.add.graphics();
-    badgerGraphics.fillStyle(0x8B4513); // Brown color for badger
-    badgerGraphics.fillRect(0, 0, 32, 32);
-    badgerGraphics.generateTexture('badger', 32, 32);
-    badgerGraphics.destroy();
+    generateTextureIfNeeded('badger', 32, 32, (g) => {
+      g.fillStyle(0x8B4513); // Brown color for badger
+      g.fillRect(0, 0, 32, 32);
+    });
     
     // Create placeholder sprites for each monster type
     // Basic monster (red)
-    const basicMonsterGraphics = this.add.graphics();
-    basicMonsterGraphics.fillStyle(0xff0000); // Red color for basic monster
-    basicMonsterGraphics.fillRect(0, 0, 24, 24);
-    basicMonsterGraphics.generateTexture('monster_basic', 24, 24);
-    basicMonsterGraphics.destroy();
+    generateTextureIfNeeded('monster_basic', 24, 24, (g) => {
+      g.fillStyle(0xff0000); // Red color for basic monster
+      g.fillRect(0, 0, 24, 24);
+    });
     
     // Fast monster (orange/yellow)
-    const fastMonsterGraphics = this.add.graphics();
-    fastMonsterGraphics.fillStyle(0xffaa00); // Orange color for fast monster
-    fastMonsterGraphics.fillRect(0, 0, 24, 24);
-    fastMonsterGraphics.generateTexture('monster_fast', 24, 24);
-    fastMonsterGraphics.destroy();
+    generateTextureIfNeeded('monster_fast', 24, 24, (g) => {
+      g.fillStyle(0xffaa00); // Orange color for fast monster
+      g.fillRect(0, 0, 24, 24);
+    });
     
     // Tank monster (dark blue/purple)
-    const tankMonsterGraphics = this.add.graphics();
-    tankMonsterGraphics.fillStyle(0x4444ff); // Blue color for tank monster
-    tankMonsterGraphics.fillRect(0, 0, 24, 24);
-    tankMonsterGraphics.generateTexture('monster_tank', 24, 24);
-    tankMonsterGraphics.destroy();
+    generateTextureIfNeeded('monster_tank', 24, 24, (g) => {
+      g.fillStyle(0x4444ff); // Blue color for tank monster
+      g.fillRect(0, 0, 24, 24);
+    });
     
     // Boss monster (purple/magenta)
-    const bossMonsterGraphics = this.add.graphics();
-    bossMonsterGraphics.fillStyle(0xff00ff); // Magenta color for boss monster
-    bossMonsterGraphics.fillRect(0, 0, 32, 32); // Boss is slightly larger
-    bossMonsterGraphics.generateTexture('monster_boss', 32, 32);
-    bossMonsterGraphics.destroy();
+    generateTextureIfNeeded('monster_boss', 32, 32, (g) => {
+      g.fillStyle(0xff00ff); // Magenta color for boss monster
+      g.fillRect(0, 0, 32, 32); // Boss is slightly larger
+    });
     
     // Generic monster placeholder (for backward compatibility)
-    const monsterGraphics = this.add.graphics();
-    monsterGraphics.fillStyle(0xff0000); // Red color for monster
-    monsterGraphics.fillRect(0, 0, 24, 24);
-    monsterGraphics.generateTexture('monster', 24, 24);
-    monsterGraphics.destroy();
+    generateTextureIfNeeded('monster', 24, 24, (g) => {
+      g.fillStyle(0xff0000); // Red color for monster
+      g.fillRect(0, 0, 24, 24);
+    });
     
     // Create placeholder sprites for weapons and projectiles
     // Generic weapon placeholder (yellow/orange circle)
-    const weaponGraphics = this.add.graphics();
-    weaponGraphics.fillStyle(0xffaa00); // Orange color for weapon
-    weaponGraphics.fillCircle(8, 8, 8);
-    weaponGraphics.generateTexture('weapon', 16, 16);
-    weaponGraphics.destroy();
+    generateTextureIfNeeded('weapon', 16, 16, (g) => {
+      g.fillStyle(0xffaa00); // Orange color for weapon
+      g.fillCircle(8, 8, 8);
+    });
     
     // Projectile sprite (small cyan circle)
-    const projectileGraphics = this.add.graphics();
-    projectileGraphics.fillStyle(0x00ffff); // Cyan color for projectiles
-    projectileGraphics.fillCircle(4, 4, 4);
-    projectileGraphics.generateTexture('projectile', 8, 8);
-    projectileGraphics.destroy();
+    generateTextureIfNeeded('projectile', 8, 8, (g) => {
+      g.fillStyle(0x00ffff); // Cyan color for projectiles
+      g.fillCircle(4, 4, 4);
+    });
     
     // Orbital projectile sprite (orange circle)
-    const orbitalGraphics = this.add.graphics();
-    orbitalGraphics.fillStyle(0xffaa00); // Orange color for orbital projectiles
-    orbitalGraphics.fillCircle(6, 6, 6);
-    orbitalGraphics.generateTexture('orbital-projectile', 12, 12);
-    orbitalGraphics.destroy();
+    generateTextureIfNeeded('orbital-projectile', 12, 12, (g) => {
+      g.fillStyle(0xffaa00); // Orange color for orbital projectiles
+      g.fillCircle(6, 6, 6);
+    });
     
     // Pulse effect sprite (cyan circle)
-    const pulseGraphics = this.add.graphics();
-    pulseGraphics.fillStyle(0x00ffff, 0.5); // Semi-transparent cyan
-    pulseGraphics.fillCircle(16, 16, 16);
-    pulseGraphics.generateTexture('pulse-effect', 32, 32);
-    pulseGraphics.destroy();
+    generateTextureIfNeeded('pulse-effect', 32, 32, (g) => {
+      g.fillStyle(0x00ffff, 0.5); // Semi-transparent cyan
+      g.fillCircle(16, 16, 16);
+    });
     
     // Beam effect sprite (cyan line/rectangle)
-    const beamGraphics = this.add.graphics();
-    beamGraphics.fillStyle(0x00ffff); // Cyan color for beam
-    beamGraphics.fillRect(0, 0, 64, 4); // Long thin rectangle
-    beamGraphics.generateTexture('beam-effect', 64, 4);
-    beamGraphics.destroy();
+    generateTextureIfNeeded('beam-effect', 64, 4, (g) => {
+      g.fillStyle(0x00ffff); // Cyan color for beam
+      g.fillRect(0, 0, 64, 4); // Long thin rectangle
+    });
     
     // Claw effect sprite (orange arc)
-    const clawGraphics = this.add.graphics();
-    clawGraphics.fillStyle(0xff8800); // Orange color for claw
-    clawGraphics.fillCircle(8, 8, 8);
-    clawGraphics.generateTexture('claw-effect', 16, 16);
-    clawGraphics.destroy();
+    generateTextureIfNeeded('claw-effect', 16, 16, (g) => {
+      g.fillStyle(0xff8800); // Orange color for claw
+      g.fillCircle(8, 8, 8);
+    });
     
     // Create placeholder sprite for coin (green circle)
-    const coinGraphics = this.add.graphics();
-    coinGraphics.fillStyle(0x00ff00); // Green color for coin
-    coinGraphics.fillCircle(8, 8, 8);
-    coinGraphics.generateTexture('coin', 16, 16);
-    coinGraphics.destroy();
+    generateTextureIfNeeded('coin', 16, 16, (g) => {
+      g.fillStyle(0x00ff00); // Green color for coin
+      g.fillCircle(8, 8, 8);
+    });
     
     // Note: When actual spritesheets are available, uncomment and update:
     // this.load.spritesheet('badger-spritesheet', 'assets/sprites/badger.png', { 
@@ -1838,6 +1832,12 @@ export default class GameScene extends Phaser.Scene {
   }
 
   updateXPBar(xpData) {
+    // Ensure xpBar exists and is valid
+    if (!this.xpBar || !this.xpBar.active) {
+      this.xpBar = this.add.graphics();
+      this.xpBar.setScrollFactor(0);
+    }
+    
     this.xpBar.clear();
     
     const barWidth = 200;
@@ -1858,13 +1858,24 @@ export default class GameScene extends Phaser.Scene {
     this.xpBar.lineStyle(2, 0xffffff, 1);
     this.xpBar.strokeRect(x, y, barWidth, barHeight);
     
-    // Update level text
-    if (this.levelText) {
-      this.levelText.setText(`Level: ${xpData.level}`);
+    // Update level text - check if it exists and is active
+    if (!this.levelText || !this.levelText.active) {
+      this.levelText = this.add.text(10, 60, 'Level: 1', {
+        fontSize: '16px',
+        fill: '#fff',
+        fontFamily: 'Arial'
+      }).setScrollFactor(0);
     }
+    this.levelText.setText(`Level: ${xpData.level}`);
   }
 
   updateHealthBar(health, maxHealth) {
+    // Ensure healthBar exists and is valid
+    if (!this.healthBar || !this.healthBar.active) {
+      this.healthBar = this.add.graphics();
+      this.healthBar.setScrollFactor(0);
+    }
+    
     this.healthBar.clear();
     
     const barWidth = 200;
@@ -1886,8 +1897,8 @@ export default class GameScene extends Phaser.Scene {
     this.healthBar.lineStyle(2, 0xffffff, 1);
     this.healthBar.strokeRect(x, y, barWidth, barHeight);
     
-    // Health text
-    if (!this.healthText) {
+    // Health text - check if it exists and is active
+    if (!this.healthText || !this.healthText.active) {
       this.healthText = this.add.text(x + barWidth / 2, y + barHeight / 2, '', {
         fontSize: '14px',
         fill: '#fff',
@@ -2014,7 +2025,7 @@ export default class GameScene extends Phaser.Scene {
     
     // Boss music transition is now handled in startBossPhase() when timer reaches 0
     
-    if (this.timerText) {
+    if (this.timerText && this.timerText.active) {
       // Clamp timer display to 0 to prevent negative values
       const displayTime = Math.max(0, this.gameTimeRemaining);
       const minutes = Math.floor(displayTime / 60000);
@@ -2032,7 +2043,7 @@ export default class GameScene extends Phaser.Scene {
     }
     
     // Update score display
-    if (this.scoreText) {
+    if (this.scoreText && this.scoreText.active) {
       this.scoreText.setText(`Score: ${this.score}`);
     }
     
@@ -2254,14 +2265,9 @@ export default class GameScene extends Phaser.Scene {
   cleanupAllGameObjects() {
     // Clean up monsters (including boss)
     if (this.bossCombatSystem) {
-      // Clean up all projectiles
-      if (this.bossCombatSystem.activeProjectiles) {
-        this.bossCombatSystem.activeProjectiles.forEach(projectileData => {
-          if (projectileData && projectileData.circle) {
-            projectileData.circle.destroy();
-          }
-        });
-        this.bossCombatSystem.activeProjectiles = [];
+      // Clean up all projectiles using the cleanup method
+      if (this.bossCombatSystem.cleanupAllProjectiles) {
+        this.bossCombatSystem.cleanupAllProjectiles();
       }
       this.bossCombatSystem = null;
     }
@@ -2297,7 +2303,18 @@ export default class GameScene extends Phaser.Scene {
         this.experienceSystem.coins = [];
       }
       if (this.experienceSystem.coinGroup) {
-        this.experienceSystem.coinGroup.clear(true, true);
+        // Check if coinGroup is still valid before clearing
+        // A valid group should have a children property that exists
+        try {
+          if (this.experienceSystem.coinGroup.children !== undefined) {
+            this.experienceSystem.coinGroup.clear(true, true);
+          }
+        } catch (error) {
+          // Group may have been destroyed, ignore and continue cleanup
+          console.warn('Error clearing coinGroup during cleanup:', error);
+        }
+        // Reset coinGroup reference to allow recreation
+        this.experienceSystem.coinGroup = null;
       }
       // Clean up upgrade UI if showing
       if (this.experienceSystem.upgradeUIElements) {
@@ -2660,20 +2677,20 @@ export default class GameScene extends Phaser.Scene {
       if (this.bossHealthBarFill) {
         this.bossHealthBarFill.setVisible(false);
       }
-      if (this.bossHealthBarText) {
+      if (this.bossHealthBarText && this.bossHealthBarText.active) {
         this.bossHealthBarText.setVisible(false);
       }
       return;
     }
     
     // Show health bar
-    if (this.bossHealthBarBg) {
+    if (this.bossHealthBarBg && this.bossHealthBarBg.active) {
       this.bossHealthBarBg.setVisible(true);
     }
-    if (this.bossHealthBarFill) {
+    if (this.bossHealthBarFill && this.bossHealthBarFill.active) {
       this.bossHealthBarFill.setVisible(true);
     }
-    if (this.bossHealthBarText) {
+    if (this.bossHealthBarText && this.bossHealthBarText.active) {
       this.bossHealthBarText.setVisible(true);
     }
     
@@ -2687,7 +2704,7 @@ export default class GameScene extends Phaser.Scene {
     }
     
     // Update text
-    if (this.bossHealthBarText) {
+    if (this.bossHealthBarText && this.bossHealthBarText.active) {
       const healthText = `BOSS: ${Math.ceil(this.bossMonster.health)} / ${this.bossMonster.maxHealth}`;
       this.bossHealthBarText.setText(healthText);
       
@@ -2840,12 +2857,15 @@ export default class GameScene extends Phaser.Scene {
     }
     if (this.healthBar) {
       this.healthBar.destroy();
+      this.healthBar = null;
     }
     if (this.healthText) {
       this.healthText.destroy();
+      this.healthText = null;
     }
     if (this.xpBar) {
       this.xpBar.destroy();
+      this.xpBar = null;
     }
     
     // Clean up boss health bar
@@ -2863,6 +2883,7 @@ export default class GameScene extends Phaser.Scene {
     }
     if (this.levelText) {
       this.levelText.destroy();
+      this.levelText = null;
     }
     this.timerText = null;
     this.selectedHero = null;
